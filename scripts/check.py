@@ -70,7 +70,8 @@ check(context is not None and gen.xmss.CONTEXT == context.group(1).encode()
 parameters = dict(N=S.N, V=S.CHAINS, W=S.CHAIN_LENGTH, T=S.TARGET_SUM, H=S.H, CACHED=S.CACHED,
                   MSG_LEN=S.MESSAGE, SIG=S.SIZE, ATTEMPTS=S.ATTEMPTS)
 figures = {
-    "BITS": S.BITS, "KEYGEN": S.keygen(), "VERIFY": S.VERIFY,
+    "BITS": S.BITS, "BITS_PRUNED": S.BITS_PRUNED, "H": S.H, "H1": S.H + 1,
+    "KEYGEN": S.KEYGEN_FORMULA, "VERIFY": S.VERIFY,
     "SIGN_WITHIN": S.sign_within(160),
     "PARAMETERS": "".join(f"example : leanXMSS.Spec.{f} = {v} := rfl\n" for f, v in parameters.items())
     # the message context, and its frame byte by byte (evm/xmss.py's, which the vectors are signed with)
